@@ -32,11 +32,16 @@ func run(args []string, stdout, stderr io.Writer) int {
 	}
 
 	if *showVersion {
-		fmt.Fprint(stdout, buildVersion())
+		if _, err := fmt.Fprintln(stdout, buildVersion()); err != nil {
+			return int(EXIT_FAILED)
+		}
 		return int(EXIT_OK)
 	}
 
-	fmt.Fprintf(stderr, "usage: jaws --version")
+	if _, err := fmt.Fprintln(stderr, "usage: jaws --version"); err != nil {
+		return int(EXIT_FAILED)
+	}
+
 	return int(EXIT_USAGE)
 }
 
